@@ -10,36 +10,42 @@ const filmes = [
     // DESENHOS
     {
         id: 9479,
+        ano: 1993,
         titulo: "O FANTÁSTICO MUNDO DE JACK",
         categoria: "desenhos",
         poster: "public/images/jack_esqueleto.png"
     },
     {
         id: 3933,
+        ano: 2005,
         titulo: "A NOIVA CADÁVER",
         categoria: "desenhos",
         poster: "public/images/capa_noiva.jpg"
     },
     {
         id: 62214,
+        ano: 2012,
         titulo: "FRANKENWEENIE",
         categoria: "desenhos",
         poster: "public/images/frankenweenie.desenho.jpg"
     },
     {
         id: 14836,
+        ano: 2009,
         titulo: "CORALINE E O MUNDO SECRETO",
         categoria: "desenhos",
         poster: "public/images/coraline.desenho.jpg"
     },
     {
         id: 9297,
+        ano: 2006,
         titulo: "CASA MONSTRO",
         categoria: "desenhos",
         poster: "public/images/casaMonstro.jpg"
     },
     {
         id: 481084,
+        ano: 2019,
         titulo: "A FAMÍLIA ADDAMS",
         categoria: "desenhos",
         poster: "public/images/familiaAddamns.jpg"
@@ -48,36 +54,42 @@ const filmes = [
     // REINOS
     {
         id: 9992,
+        ano: 2006,
         titulo: "ARTHUR E OS MINIMOYS",
         categoria: "reinos",
         poster: "public/images/arthur.jpg"
     },
     {
         id: 224141,
+        ano: 2014,
         titulo: "CAMINHOS DA FLORESTA",
         categoria: "reinos",
         poster: "public/images/florestaEncantada.jpg"
     },
     {
         id: 1265,
+        ano: 2007,
         titulo: "PONTE PARA TERABÍTIA",
         categoria: "reinos",
         poster: "public/images/capa_terabitia.jpg"
     },
     {
         id: 321612,
+        ano: 2017,
         titulo: "A BELA E A FERA",
         categoria: "reinos",
         poster: "public/images/belaFera.jpg"
     },
     {
         id: 122917,
+        ano: 2014,
         titulo: "O HOBBIT: A BATALHA DOS CINCO EXÉRCITOS",
         categoria: "reinos",
         poster: "public/images/hobbit.jpg"
     },
     {
         id: 426543,
+        ano: 2018,
         titulo: "O QUEBRA-NOZES",
         categoria: "reinos",
         poster: "public/images/quebraNozes.jpg"
@@ -86,36 +98,42 @@ const filmes = [
     // FANTASIA
     {
         id: 283366,
+        ano: 2016,
         titulo: "AS CRIANÇAS PECULIARES",
         categoria: "fantasia",
         poster: "public/images/criancas_peculiares.png"
     },
     {
         id: 10439,
+        ano: 1993,
         titulo: "ABRACADABRA",
         categoria: "fantasia",
         poster: "public/images/abracadabra.jpg"
     },
     {
         id: 8204,
+        ano: 2008,
         titulo: "AS CRÔNICAS DE SPIDERWICK",
         categoria: "fantasia",
         poster: "public/images/spiderwick.mobile.jpg"
     },
     {
         id: 62213,
+        ano: 2012,
         titulo: "SOMBRAS DA NOITE",
         categoria: "fantasia",
         poster: "public/images/sombrasNoite.jpg"
     },
     {
         id: 11283,
+        ano: 2005,
         titulo: "NANNY MCPHEE: A BABÁ ENCANTADA",
         categoria: "fantasia",
         poster: "public/images/baba.jpg"
     },
     {
         id: 102651,
+        ano: 2014,
         titulo: "MALEVOLA",
         categoria: "fantasia",
         poster: "public/images/malevola.jpg"
@@ -178,103 +196,58 @@ async function buscarProvedores(tmdbId) {
 }
 
 
-// MONTA O HTML DE UM CARD
+function ativarCatalogo() {
+    const secao = document.getElementById("onde-encontrar");
+    const grade = secao.querySelector("#grade-filmes");
+    const busca = secao.querySelector("#catalogo-busca");
+    const contagem = secao.querySelector("#catalogo-contagem");
+    const vazio = secao.querySelector("#catalogo-vazio");
+    const filtros = [...secao.querySelectorAll(".filtro")];
+    const categorias = new Map(filtros.map(botao => [botao.dataset.categoria, botao.textContent]));
+    let categoria = "todos";
 
-function criarCardHTML(filme, provedores, link) {
-    const icones = provedores
-        .map(p => {
-            const img = `<img src="${IMG_BASE}${p.logo_path}" alt="${p.provider_name}" title="Assistir na ${p.provider_name}">`;
-            return link
-                ? `<a href="${link}" target="_blank" rel="noopener">${img}</a>`
-                : img;
-        })
-        .join("");
+    const normalizar = texto => texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+    grade.innerHTML = filmes.map(filme => `
+        <article class="catalogo-card">
+            <button type="button" class="catalogo-poster" data-modal-id="${filme.id}" aria-haspopup="dialog" aria-label="Conhecer o filme ${filme.titulo}">
+                <img src="${filme.poster}" alt="" loading="lazy">
+                <span class="catalogo-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+            </button>
+            <h3 title="${filme.titulo}">${filme.titulo}</h3>
+            <p class="catalogo-dados">${filme.ano} <span aria-hidden="true">&middot;</span> ${categorias.get(filme.categoria)}</p>
+        </article>`).join("");
+    const cards = Array.from(grade.children, (elemento, indice) => ({
+        elemento,
+        filme: filmes[indice],
+        titulo: normalizar(filmes[indice].titulo)
+    }));
 
-    return `
-        <div class="card" data-categoria="${filme.categoria}">
-            <div class="frente">
-                <img src="${filme.poster}" alt="${filme.titulo}">
-                <h3>${filme.titulo}</h3>
-            </div>
-            <div class="verso">
-                <p>DISPONÍVEL EM :</p>
-                <section class="icones">
-                    ${icones || "<p>Sem streaming disponível</p>"}
-                </section>
-            </div>
-        </div>
-    `;
-}
+    function atualizarCatalogo() {
+        const termo = normalizar(busca.value);
+        let total = 0;
+        for (const { elemento, filme, titulo } of cards) {
+            const mostrar = (categoria === "todos" || filme.categoria === categoria) && titulo.includes(termo);
+            elemento.hidden = !mostrar;
+            total += Number(mostrar);
+        }
+        contagem.textContent = total === 1 ? "1 filme" : `${total} filmes`;
+        vazio.hidden = total > 0;
+    }
 
-
-// BUSCA TODOS OS FILMES E RENDERIZA A GRADE
-
-async function renderizarFilmes() {
-    const container = document.getElementById("grade-filmes");
-    if (!container) return;
-
-    const cardsHTML = await Promise.all(
-        filmes.map(async filme => {
-            const { provedores, link } = await buscarProvedores(filme.id);
-            return criarCardHTML(filme, provedores, link);
-        })
-    );
-
-    container.innerHTML = cardsHTML.join("");
-}
-
-
-// SCROLL SUAVE + DESTAQUE (PULSO) NUM ELEMENTO
-
-// function destacarElemento(elemento) {
-//     if (!elemento) return;
-
-//     elemento.scrollIntoView({ behavior: "smooth", block: "center" });
-
-//     // espera o scroll suave terminar antes de pulsar
-//     setTimeout(() => {
-//         elemento.classList.add("destaque-filme");
-//         elemento.addEventListener(
-//             "animationend",
-//             () => elemento.classList.remove("destaque-filme"),
-//             { once: true }
-//         );
-//     }, 700);
-// }
-
-// Cada categoria "aponta" pra um elemento específico da página
-// const alvoPorCategoria = {
-//     desenhos: () => document.getElementById("capa-noiva"),
-//     reinos: () => document.querySelector(".narnia-section"),
-//     fantasia: () => document.getElementById("capa-fabrica"),
-// };
-
-
-// FILTRO POR CATEGORIA (botões TODOS/DESENHOS/REINOS/FANTASIA)
-
-function ativarFiltros() {
-    const botoes = document.querySelectorAll(".filtro");
-    const container = document.getElementById("grade-filmes");
-
-    botoes.forEach(botao => {
-        botao.addEventListener("click", () => {
-            botoes.forEach(b => b.classList.remove("ativo"));
-            botao.classList.add("ativo");
-
-            const categoria = botao.dataset.categoria;
-            const cards = container.querySelectorAll(".card");
-
-            cards.forEach(card => {
-                const mostrar = categoria === "todos" || card.dataset.categoria === categoria;
-                card.style.display = mostrar ? "" : "none";
-            });
-
-            // const obterAlvo = alvoPorCategoria[categoria];
-            // if (obterAlvo) destacarElemento(obterAlvo());
+    for (const filtro of filtros) {
+        filtro.addEventListener("click", () => {
+            categoria = filtro.dataset.categoria;
+            for (const botao of filtros) {
+                const ativo = botao === filtro;
+                botao.classList.toggle("ativo", ativo);
+                botao.setAttribute("aria-pressed", String(ativo));
+            }
+            atualizarCatalogo();
         });
-    });
+    }
+    busca.addEventListener("input", atualizarCatalogo);
+    atualizarCatalogo();
 }
-
 
 // POP-UP DE AVISO INICIAL
 
@@ -351,12 +324,12 @@ function ativarModalFilmes() {
     }
 
     async function abrirModalFilme(botao) {
-        const card = botao.closest(".filme, .mundos-card");
+        const card = botao.closest(".filme, .mundos-card, .catalogo-card");
         const filme = { id: botao.dataset.modalId };
         filmeAtual = filme;
         capa.src = card.querySelector("img").src;
         titulo.textContent = card.querySelector("h3").textContent;
-        dados.textContent = card.querySelector(".filme-dados, .mundos-dados").textContent;
+        dados.textContent = card.querySelector(".filme-dados, .mundos-dados, .catalogo-dados").textContent;
         sinopse.textContent = "Carregando sinopse…";
         linkTmdb.href = `https://www.themoviedb.org/movie/${filme.id}?language=pt-BR`;
 
@@ -373,7 +346,7 @@ function ativarModalFilmes() {
             : "Não foi possível carregar a sinopse agora.";
     }
 
-    document.querySelectorAll(".mais_assistidos .filme-seta, .entre-mundos .mundos-poster").forEach(botao => {
+    document.querySelectorAll(".mais_assistidos .filme-seta, .entre-mundos .mundos-poster, .onde-encontrar .catalogo-poster").forEach(botao => {
         botao.addEventListener("click", () => abrirModalFilme(botao));
     });
 
@@ -422,8 +395,8 @@ function ativarCarrossel(id) {
 document.addEventListener("DOMContentLoaded", () => {
     ativarPopUp();
     ativarRedirecionamentoFilmes();
+    ativarCatalogo();
     ativarModalFilmes();
     ativarCarrossel("destaques-filmes");
     ativarCarrossel("mundos-filmes");
-    renderizarFilmes().then(ativarFiltros);
 });

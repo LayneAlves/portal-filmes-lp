@@ -199,21 +199,39 @@
         </div>
         <p class="spiderwick-detalhe">Uma aventura além do que os olhos veem</p>
     </section>
-    <section class="onde-encontrar" id="onde-encontrar">
-        <div class="container">
-            <h1>QUER SABER ONDE ENCONTRAR SEUS FILMES FAVORITOS?</h1>
-            <p>Explore e confira</p>
-            <div class="filtros">
-                <button class="filtro ativo" data-categoria="todos">TODOS</button>
-                <button class="filtro" data-categoria="desenhos">DESENHOS</button>
-                <button class="filtro" data-categoria="reinos">REINOS</button>
-                <button class="filtro" data-categoria="fantasia">FANTASIA</button>
+    <section class="onde-encontrar" id="onde-encontrar" aria-labelledby="catalogo-titulo">
+        <div class="catalogo-cabecalho">
+            <div>
+                <p class="catalogo-chamada">Escolha seu próximo destino</p>
+                <h2 id="catalogo-titulo">Onde <em>encontrar</em></h2>
             </div>
-            
-            <div class="grade" id="grade-filmes">
-                <p class="carregando">Carregando filmes...</p>
-            </div>
+            <p class="catalogo-descricao">Encontre uma história. Descubra onde assistir.</p>
         </div>
+        <div class="catalogo-barra">
+            <div class="filtros" role="group" aria-label="Filtrar por categoria">
+                <button type="button" class="filtro ativo" data-categoria="todos" aria-pressed="true">Todos</button>
+                <button type="button" class="filtro" data-categoria="desenhos" aria-pressed="false">Desenhos</button>
+                <button type="button" class="filtro" data-categoria="reinos" aria-pressed="false">Reinos</button>
+                <button type="button" class="filtro" data-categoria="fantasia" aria-pressed="false">Fantasia</button>
+            </div>
+            <label class="catalogo-busca">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>
+                </svg>
+                <input type="search" id="catalogo-busca" aria-label="Buscar um filme" placeholder="Buscar um filme...">
+            </label>
+        </div>
+        <div class="catalogo-resumo">
+            <p id="catalogo-contagem" role="status"></p>
+            <p>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+                </svg>
+                Disponibilidade no Brasil
+            </p>
+        </div>
+        <div class="grade" id="grade-filmes"></div>
+        <p class="catalogo-vazio" id="catalogo-vazio" hidden>Nenhum filme corresponde à sua busca.</p>
     </section>
 
     <section class="coraline-footer">

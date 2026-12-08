@@ -1183,156 +1183,271 @@ img {
     max-width: 200px;
 }
 
-/* ONDE ENCONTRAR */
-
 .onde-encontrar {
-    padding: 50px 0;
-
-    animation: narniaSurgindo;
-    animation-timeline: view();
-    animation-range: entry 0% cover 25%;
+    --catalogo-dourado: #c4aa7a;
+    --catalogo-marfim: #f0eae0;
+    --catalogo-cinza: #9cafc1;
+    --catalogo-borda: #263238;
+    width: 100%;
+    padding: 60px clamp(20px, 5vw, 60px);
+    background: #05090c;
+    color: var(--catalogo-marfim);
+    font-family: 'DM Sans', sans-serif;
 }
 
-@keyframes narniaSurgindo {
-    from {
-        opacity: 0;
-        filter: blur(5px) grayscale(100%);
-        scale: 0.1;
-    }
-
+.catalogo-cabecalho,
+.catalogo-barra,
+.catalogo-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.onde-encontrar h1 {
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-size: 48px;
-    color: #023859;
-    margin-bottom: 16px;
+.catalogo-cabecalho {
+    align-items: flex-end;
+    margin-bottom: 28px;
 }
 
 .onde-encontrar p {
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-size: 24px;
-    color: #ffffff9b;
-    margin-bottom: 32px;
+    display: block;
+    margin: 0;
+    color: var(--catalogo-cinza);
+    font: 400 11px/1.5 'DM Sans', sans-serif;
+    text-align: left;
 }
 
-.filtros {
+.onde-encontrar .catalogo-chamada {
+    color: var(--catalogo-dourado);
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.onde-encontrar #catalogo-titulo {
+    margin: 8px 0 0;
+    font: 600 clamp(42px, 6vw, 56px)/1 'Cormorant Garamond', Georgia, serif;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+#catalogo-titulo em {
+    color: var(--catalogo-dourado);
+    font-weight: 500;
+}
+
+.onde-encontrar .catalogo-descricao {
+    font-size: 14px;
+    text-align: right;
+}
+
+.catalogo-barra {
+    padding-block: 12px;
+    border-block: 1px solid var(--catalogo-borda);
+}
+
+.onde-encontrar .filtros {
     display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.filtro {
-    background-color: #376481fb;
-    border: none;
-    border-radius: 9999px;
-    padding: 12px 24px;
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-size: 16px;
-    color: #FFFFFF;
+.onde-encontrar .filtro {
+    min-height: 40px;
+    padding: 8px clamp(10px, 1.5vw, 16px);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--catalogo-cinza);
+    font: 600 13px/1.4 'DM Sans', sans-serif;
     cursor: pointer;
 }
 
-.filtro.ativo {
-    background-color: #023859;
+.onde-encontrar .filtro:hover,
+.onde-encontrar .filtro.ativo {
+    border-color: var(--catalogo-dourado);
+    color: var(--catalogo-dourado);
 }
 
-.grade {
-    display: grid;
-    grid-template-columns: repeat(3, 320px);
-    gap: 24px;
-
-    justify-content: center;
+.onde-encontrar .filtro.ativo {
+    background: #c4aa7a17;
 }
 
-.card {
-    /* background-color: rgba(255, 255, 255, 0.2); */
-    border-radius: 24px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    position: relative;
-    height: 500px;
-    width: 100%;
-    perspective: 1000px;
-    margin-bottom: 30px;
-}
-
-.frente,
-.verso {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    transition: transform 0.6s;
-}
-
-.frente {
-    transform: rotateY(0deg);
-}
-
-.icones {
+.catalogo-busca {
     display: flex;
-    justify-content: center;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
+    width: min(340px, 100%);
+    min-height: 52px;
+    padding-inline: 14px;
+    border: 1px solid var(--catalogo-borda);
+    border-radius: 4px;
+    background: #11191e;
+    color: var(--catalogo-cinza);
 }
 
-.icones img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+.catalogo-busca svg {
+    flex: none;
+    pointer-events: none;
 }
 
+.catalogo-busca input {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    border: 0;
+    background: transparent;
+    color: var(--catalogo-marfim);
+    color-scheme: dark;
+    font: 400 14px/1.5 'DM Sans', sans-serif;
+}
 
-.verso {
-    transform: rotateY(180deg);
-    background-color: #023859;
+.catalogo-busca input::placeholder {
+    color: var(--catalogo-cinza);
+}
+
+.catalogo-busca:focus-within {
+    outline: 2px solid var(--catalogo-dourado);
+    outline-offset: 2px;
+}
+
+.catalogo-busca input:focus {
+    outline: none;
+}
+
+.catalogo-resumo {
+    margin-block: 16px 20px;
+}
+
+.catalogo-resumo p:last-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: right;
+}
+
+.catalogo-resumo svg {
+    flex: none;
+    color: var(--catalogo-dourado);
+}
+
+.onde-encontrar .grade {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 32px 24px;
+}
+
+.catalogo-card {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    min-width: 0;
 }
 
-/* ANIMAÇÃO DO CARD */
-.card:hover .frente {
-    transform: rotateY(-180deg);
+.catalogo-poster {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid var(--catalogo-borda);
+    border-radius: 4px;
+    background: #11191e;
+    color: var(--catalogo-marfim);
+    cursor: pointer;
 }
 
-.card:hover .verso {
-    transform: rotateY(0deg);
-}
-
-.frente img {
+.catalogo-poster img,
+.catalogo-poster::after {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+}
+
+.catalogo-poster img {
+    border-radius: 0;
     object-fit: cover;
 }
 
-.frente h3 {
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
+.catalogo-poster::after {
+    content: '';
+    background: linear-gradient(0deg, #000e, transparent 44%);
+}
+
+.catalogo-poster .catalogo-acao {
+    position: absolute;
+    z-index: 1;
+    inset: auto 10px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    text-align: left;
+    font: 400 12px/1.3 'DM Sans', sans-serif;
+}
+
+.catalogo-acao > span {
+    color: var(--catalogo-dourado);
     font-size: 18px;
-    color: #023859;
-    margin: 10px;
 }
 
-.verso p {
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-size: 16px;
-    color: #FFFFFF;
+.catalogo-card h3 {
+    margin: 12px 0 4px;
+    color: var(--catalogo-marfim);
+    font: 600 14px/1.4 'DM Sans', sans-serif;
+    overflow-wrap: anywhere;
 }
 
-.verso img {
-    width: 50px;
-    height: 50px;
-    margin: 10px;
+.onde-encontrar .catalogo-dados {
+    margin-top: auto;
+}
+
+.onde-encontrar .catalogo-vazio {
+    color: var(--catalogo-cinza);
+    font-size: 14px;
+}
+
+.onde-encontrar [hidden] {
+    display: none;
+}
+
+.onde-encontrar :is(.filtro, .catalogo-poster):focus-visible {
+    outline: 2px solid var(--catalogo-dourado);
+    outline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+    .onde-encontrar .grade {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .onde-encontrar .grade {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .catalogo-cabecalho,
+    .catalogo-barra {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .onde-encontrar .catalogo-descricao {
+        text-align: left;
+    }
+
+    .catalogo-busca {
+        width: 100%;
+    }
+
+    .onde-encontrar .grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 16px;
+    }
 }
 
 /* Coraline Footer */
@@ -1444,38 +1559,6 @@ img {
 
 /* RESPONSIVIDADE TABLET (768px – 1024px) */
 @media (min-width: 768px) and (max-width: 1024px) {
-
-    /*
-       6. Onde Encontrar — mantém centralizado vertical e horizontalmente
-       */
-    .onde-encontrar h1 {
-        font-size: clamp(30px, 4.5vw, 40px);
-    }
-
-    .onde-encontrar p {
-        font-size: clamp(16px, 2.2vw, 20px);
-    }
-
-    .filtros {
-        flex-wrap: wrap;
-        gap: clamp(8px, 1.5vw, 14px);
-    }
-
-    .filtro {
-        padding: clamp(8px, 1.5vw, 10px) clamp(16px, 3vw, 20px);
-        font-size: clamp(13px, 1.6vw, 15px);
-    }
-
-    .grade {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        max-width: 700px;
-        margin: 0 auto;
-        gap: clamp(16px, 2.5vw, 24px);
-    }
-
-    .card {
-        height: clamp(320px, 42vw, 420px);
-    }
 
     /*
        7. Coraline Footer
@@ -1625,83 +1708,6 @@ img {
 
     .hero-descricao {
         font-size: 16px;
-    }
-
-    /*
-       7. Onde Encontrar
-       */
-    .onde-encontrar {
-        padding: 40px 10px;
-        width: 100%;
-        text-align: center;
-        animation: none !important;
-    }
-
-    .onde-encontrar h1 {
-        font-size: 24px;
-        margin-bottom: 12px;
-    }
-
-    .onde-encontrar p {
-        font-size: 14px;
-        margin-bottom: 20px;
-    }
-
-    .filtros {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .filtro {
-        padding: 10px 18px;
-        font-size: 12px;
-    }
-
-    .onde-encontrar .container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .grade {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-        width: 100%;
-        justify-content: center;
-        margin-top: 20px;
-    }
-
-    .card {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 2 / 3;
-        margin-bottom: 0;
-        border-radius: 12px;
-    }
-
-    .frente h3 {
-        font-size: 13px;
-        text-align: center;
-    }
-
-    .verso p {
-        font-size: 11px;
-        text-align: center;
-    }
-
-    .icones {
-        gap: 10px;
-    }
-
-    .icones img {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
     }
 
     .coraline-footer {
