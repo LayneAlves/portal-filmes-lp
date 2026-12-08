@@ -9,6 +9,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Montagu+Slab:wght@100;400&family=Raleway:wght@400;500&family=Cinzel:wght@400&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=DM+Sans:wght@400;600&display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/animacoes.css">
@@ -26,55 +27,100 @@
     </section>
 
 
-    <section class="hero">
-        <div class="titulo">
-            <div class="frame1">
-                <h2>BRANCA DE NEVE</h2>
-                <p>Seus clássicos inesqueciveis a um clique de distância. Viaje por esse reino mágico !</p>
-                
-            </div>
-        </div>
-        <div class="botao-confira">
-            <span>Confira mais</span>
-            <svg class="vector1" width="7.5" height="4" viewBox="0 0 7.5 4" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 0L3.75 4L7.5 0" stroke="white" stroke-width="1" />
-            </svg>
+    <section class="hero" aria-labelledby="hero-titulo">
+        <div class="hero-conteudo">
+            <p class="hero-chamada">Clássicos da fantasia</p>
+            <h1 id="hero-titulo">Branca<br>de Neve</h1>
+            <p class="hero-subtitulo">Um reino mágico</p>
+            <p class="hero-descricao">Seus clássicos inesquecíveis a um clique de distância. Viaje por reinos mágicos e descubra onde assistir aos seus filmes favoritos.</p>
+            <a class="hero-botao" href="#onde-encontrar">
+                Explorar filmes
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <ul class="hero-informacoes">
+                <li>Fantasia</li>
+                <li>Contos de fadas</li>
+                <li>Streaming no Brasil</li>
+            </ul>
         </div>
     </section>
 
+    <section class="mais_assistidos" aria-labelledby="destaques-titulo">
+        <div class="destaques-cabecalho">
+            <div>
+                <p class="destaques-chamada">Seleção de filmes</p>
+                <h2 id="destaques-titulo">Filmes em <em>destaque</em></h2>
+            </div>
+            <p class="destaques-descricao">Clássicos da fantasia e aventuras que convidam você a explorar outros mundos.</p>
+            <div class="destaques-controles" role="group" aria-label="Navegação dos destaques">
+                <button type="button" data-direcao="-1" aria-label="Filme anterior" aria-controls="destaques-filmes" disabled>
+                    <span aria-hidden="true">&#8592;</span>
+                </button>
+                <button type="button" data-direcao="1" aria-label="Próximo filme" aria-controls="destaques-filmes" disabled>
+                    <span aria-hidden="true">&#8594;</span>
+                </button>
+            </div>
+        </div>
 
+        <div class="filmes-container" id="destaques-filmes" tabindex="0" role="group" aria-label="Filmes do carrossel">
+            <article class="filme">
+                <img src="public/images/capa_alice.jpg" alt="" loading="lazy">
+                <span class="filme-numero" aria-hidden="true">01</span>
+                <div class="filme-conteudo">
+                    <p class="filme-dados">Fantasia <span aria-hidden="true">&middot;</span> 2010</p>
+                    <h3>Alice no País das Maravilhas</h3>
+                </div>
+                <button type="button" class="filme-seta" data-modal-id="12155" aria-haspopup="dialog" aria-label="Ver detalhes de Alice no País das Maravilhas"><span aria-hidden="true">&#8594;</span></button>
+            </article>
+            <article class="filme">
+                <img src="public/images/capa_harry.jpg" alt="" loading="lazy">
+                <span class="filme-numero" aria-hidden="true">02</span>
+                <div class="filme-conteudo">
+                    <p class="filme-dados">Fantasia <span aria-hidden="true">&middot;</span> 2002</p>
+                    <h3>Harry Potter e a Câmara Secreta</h3>
+                </div>
+                <button type="button" class="filme-seta" data-modal-id="672" aria-haspopup="dialog" aria-label="Ver detalhes de Harry Potter e a Câmara Secreta"><span aria-hidden="true">&#8594;</span></button>
+            </article>
+            <article class="filme">
+                <img src="public/images/capa_piratas.jpg" alt="" loading="lazy">
+                <span class="filme-numero" aria-hidden="true">03</span>
+                <div class="filme-conteudo">
+                    <p class="filme-dados">Aventura <span aria-hidden="true">&middot;</span> 2006</p>
+                    <h3>Piratas do Caribe: O Baú da Morte</h3>
+                </div>
+                <button type="button" class="filme-seta" data-modal-id="58" aria-haspopup="dialog" aria-label="Ver detalhes de Piratas do Caribe: O Baú da Morte"><span aria-hidden="true">&#8594;</span></button>
+            </article>
+            <article class="filme">
+                <img src="public/images/joaoPeFeijao.jpg" alt="" loading="lazy">
+                <span class="filme-numero" aria-hidden="true">04</span>
+                <div class="filme-conteudo">
+                    <p class="filme-dados">Fantasia <span aria-hidden="true">&middot;</span> 2013</p>
+                    <h3>João e o Pé de Feijão Mágico</h3>
+                </div>
+                <button type="button" class="filme-seta" data-modal-id="81005" aria-haspopup="dialog" aria-label="Ver detalhes de João e o Pé de Feijão Mágico"><span aria-hidden="true">&#8594;</span></button>
+            </article>
+        </div>
 
-    <!-- 3 filmes -->
-    <section class="mais_assistidos">
-        <h1>FILMES MAIS ASSISTIDOS</h1>
-
-        <section class="filmes-container">
-
-            <section class="filme">
-                <img src="public/images/capa_alice.jpg" alt="Alice no País das Maravilhas" data-modal-id="12155">
-            </section>
-
-            <section class="filme">
-                <img src="public/images/capa_harry.jpg" alt="Harry Potter" data-tmdb-id="0">
-            </section>
-
-            <section class="filme">
-                <img src="public/images/capa_piratas.jpg" alt="Piratas do Caribe" data-tmdb-id="0">
-            </section>
-            <section class="filme">
-                <img src="public/images//joaoPeFeijao.jpg" alt="João e o Pé de Feijão Mágico" data-tmdb-id="0">
-            </section>
-
-        </section>
+        <div class="destaques-rodape">
+            <p>Uma seleção editorial. Infinitas possibilidades.</p>
+            <span aria-hidden="true">&#10022;</span>
+        </div>
     </section>
 
     <!-- Narnia -->
-    <section class="narnia-section">
-        <h2>CRÔNICAS DE NÁRNIA</h2>
-        <p>Esqueça tudo o que você conhece.</p>
-        <p> O verdadeiro espetáculo começa quando você passa pelo fundo do guarda-roupa.</p>
-        <a href="https://www.primevideo.com/-/pt/detail/0HKDYXCBEM999O3UQNUD2Z3RWW" class="assistir-btn" data-tmdb-id="0">ASSISTIR</a>
+    <section class="narnia-section" aria-labelledby="narnia-titulo">
+        <div class="narnia-banner-conteudo">
+            <p class="narnia-chamada">Do outro lado do guarda-roupa</p>
+            <h2 id="narnia-titulo">Alguns mundos<br>esperam por <em>você</em>.</h2>
+            <p class="narnia-subtitulo">As Crônicas de Nárnia</p>
+            <p class="narnia-descricao">Um reino esquecido. Uma profecia antiga. Uma aventura que começa quando você acredita.</p>
+            <a class="assistir-btn" href="https://www.primevideo.com/-/pt/detail/0HKDYXCBEM999O3UQNUD2Z3RWW">
+                Onde assistir <span aria-hidden="true">&#8594;</span>
+            </a>
+        </div>
+        <p class="narnia-detalhe">Um portal para o extraordinário</p>
     </section>
 
     <!-- Categorias -->
@@ -98,7 +144,7 @@
         </video>
         <a href="https://www.primevideo.com/-/pt/detail/0H7HKSEBU3F5IIKCGQG2LTSTMI" class="spiderwick-btn" data-tmdb-id="0">AS CRÔNICAS DE SPIDERWICK</a>
     </section>
-    <section class="onde-encontrar">
+    <section class="onde-encontrar" id="onde-encontrar">
         <div class="container">
             <h1>QUER SABER ONDE ENCONTRAR SEUS FILMES FAVORITOS?</h1>
             <p>Explore e confira</p>
@@ -126,23 +172,31 @@
         </div>
     </section>
     <!-- MODAL DE PREVIEW DO FILME -->
-    <section class="modalFilme-overlay" id="modalFilmeOverlay">
-        <div class="modalFilme-box">
-            <button class="modalFilme-fechar" id="modalFilmeFechar" aria-label="Fechar">&times;</button>
-
-            <div class="modalFilme-conteudo">
-                <img class="modalFilme-poster" id="modalFilmePoster" src="" alt="">
-
-                <div class="modalFilme-info">
-                    <h2 id="modalFilmeTitulo"></h2>
-                    <p class="modalFilme-sinopse" id="modalFilmeSinopse">Carregando sinopse...</p>
-
-                    <p class="modalFilme-disponivel">DISPONÍVEL EM:</p>
-                    <section class="modalFilme-icones" id="modalFilmeIcones"></section>
+    <dialog class="modalFilme-box" id="modalFilme" aria-labelledby="modalFilmeTitulo">
+        <button type="button" class="modalFilme-fechar" aria-label="Fechar" autofocus>&times;</button>
+        <div class="modalFilme-conteudo">
+            <div class="modalFilme-capa">
+                <img class="modalFilme-poster" alt="">
+            </div>
+            <div class="modalFilme-info">
+                <p class="modalFilme-dados"></p>
+                <h2 id="modalFilmeTitulo"></h2>
+                <p class="modalFilme-sinopse" aria-live="polite"></p>
+                <div class="modalFilme-disponibilidade">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+                        </svg>
+                        Onde assistir no Brasil
+                    </h3>
+                    <p class="modalFilme-status" role="status"></p>
+                    <button type="button" class="modalFilme-tentar" hidden><span aria-hidden="true">&#8635;</span> Tentar novamente</button>
+                    <div class="modalFilme-icones"></div>
                 </div>
+                <a class="modalFilme-link" target="_blank" rel="noopener noreferrer">Mais sobre o filme no TMDb <span aria-hidden="true">&#8599;</span></a>
             </div>
         </div>
-    </section>
+    </dialog>
 
     <script src="js/main.js"></script>
 </body>

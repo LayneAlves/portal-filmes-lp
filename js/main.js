@@ -173,7 +173,7 @@ async function buscarProvedores(tmdbId) {
         };
     } catch (erro) {
         console.error(`Erro ao buscar provedores do filme ${tmdbId}:`, erro);
-        return { provedores: [], link: null };
+        return { provedores: [], link: null, erro: true };
     }
 }
 
@@ -301,67 +301,96 @@ async function buscarDetalhesFilme(tmdbId) {
     }
 }
 
-async function abrirModalFilme(tmdbId) {
-    const overlay = document.getElementById("modalFilmeOverlay");
-    const poster = document.getElementById("modalFilmePoster");
-    const titulo = document.getElementById("modalFilmeTitulo");
-    const sinopse = document.getElementById("modalFilmeSinopse");
-    const icones = document.getElementById("modalFilmeIcones");
+function ativarModalFilmes() {
+    const modal = document.getElementById("modalFilme");
+    const capa = modal.querySelector(".modalFilme-poster");
+    const titulo = modal.querySelector("#modalFilmeTitulo");
+    const dados = modal.querySelector(".modalFilme-dados");
+    const sinopse = modal.querySelector(".modalFilme-sinopse");
+    const status = modal.querySelector(".modalFilme-status");
+    const icones = modal.querySelector(".modalFilme-icones");
+    const tentar = modal.querySelector(".modalFilme-tentar");
+    const linkTmdb = modal.querySelector(".modalFilme-link");
+    let filmeAtual;
 
-    // Reseta o conteúdo e já abre o modal (feedback imediato pro usuário)
-    poster.src = "";
-    titulo.textContent = "";
-    sinopse.textContent = "Carregando sinopse...";
-    icones.innerHTML = "";
-    overlay.classList.add("aberto");
-    document.body.classList.add("modalFilme-travado");
+    async function carregarDisponibilidade(filme) {
+        status.textContent = "Consultando disponibilidade…";
+        icones.replaceChildren();
+        tentar.hidden = true;
 
-    const [detalhes, { provedores, link }] = await Promise.all([
-        buscarDetalhesFilme(tmdbId),
-        buscarProvedores(tmdbId)
-    ]);
+        const { provedores, link, erro } = await buscarProvedores(filme.id);
+        if (!modal.open || filmeAtual !== filme) return;
 
-    if (detalhes) {
-        poster.src = detalhes.poster_path
-            ? `https://image.tmdb.org/t/p/w500${detalhes.poster_path}`
-            : "";
-        poster.alt = detalhes.title || "";
-        titulo.textContent = detalhes.title || "";
-        sinopse.textContent = detalhes.overview || "Sinopse não disponível.";
-    } else {
-        sinopse.textContent = "Não foi possível carregar os detalhes desse filme agora.";
+        if (erro) {
+            status.textContent = "Não foi possível consultar a disponibilidade agora.";
+            tentar.hidden = false;
+            return;
+        }
+
+        status.textContent = provedores.length
+            ? ""
+            : "Nenhuma opção por assinatura encontrada no Brasil.";
+
+        for (const provedor of provedores) {
+            const logo = document.createElement("img");
+            logo.src = IMG_BASE + provedor.logo_path;
+            logo.alt = provedor.provider_name;
+            logo.title = provedor.provider_name;
+            icones.append(logo);
+        }
+
+        if (link) {
+            const disponibilidade = document.createElement("a");
+            disponibilidade.className = "modalFilme-link";
+            disponibilidade.href = link;
+            disponibilidade.target = "_blank";
+            disponibilidade.rel = "noopener noreferrer";
+            disponibilidade.textContent = "Ver opções no TMDb";
+            icones.append(disponibilidade);
+        }
     }
 
-    icones.innerHTML = provedores
-        .map(p => {
-            const img = `<img src="${IMG_BASE}${p.logo_path}" alt="${p.provider_name}" title="Assistir na ${p.provider_name}">`;
-            return link
-                ? `<a href="${link}" target="_blank" rel="noopener">${img}</a>`
-                : img;
-        })
-        .join("") || "<p>Sem streaming disponível</p>";
-}
+    async function abrirModalFilme(botao) {
+        const card = botao.closest(".filme");
+        const filme = { id: botao.dataset.modalId };
+        filmeAtual = filme;
+        capa.src = card.querySelector("img").src;
+        titulo.textContent = card.querySelector("h3").textContent;
+        dados.textContent = card.querySelector(".filme-dados").textContent;
+        sinopse.textContent = "Carregando sinopse…";
+        linkTmdb.href = `https://www.themoviedb.org/movie/${filme.id}?language=pt-BR`;
 
-function fecharModalFilme() {
-    document.getElementById("modalFilmeOverlay").classList.remove("aberto");
-    document.body.classList.remove("modalFilme-travado");
-}
+        modal.showModal();
+        modal.scrollTop = 0;
+        modal.querySelector(".modalFilme-info").scrollTop = 0;
+        carregarDisponibilidade(filme);
 
-function ativarModalFilmes() {
-    document.querySelectorAll("[data-modal-id]").forEach(elemento => {
-        elemento.addEventListener("click", () => {
-            abrirModalFilme(elemento.dataset.modalId);
-        });
+        const detalhes = await buscarDetalhesFilme(filme.id);
+        if (!modal.open || filmeAtual !== filme) return;
+
+        sinopse.textContent = detalhes
+            ? detalhes.overview || "Sinopse não disponível."
+            : "Não foi possível carregar a sinopse agora.";
+    }
+
+    document.querySelectorAll(".mais_assistidos .filme-seta").forEach(botao => {
+        botao.addEventListener("click", () => abrirModalFilme(botao));
     });
 
-    document.getElementById("modalFilmeFechar").addEventListener("click", fecharModalFilme);
-    document.getElementById("modalFilmeOverlay").addEventListener("click", (e) => {
-        if (e.target.id === "modalFilmeOverlay") fecharModalFilme();
+    tentar.addEventListener("click", () => {
+        modal.querySelector(".modalFilme-fechar").focus();
+        carregarDisponibilidade(filmeAtual);
     });
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") fecharModalFilme();
+    modal.querySelector(".modalFilme-fechar").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", evento => {
+        if (evento.target !== modal) return;
+        const caixa = modal.getBoundingClientRect();
+        const fora = evento.clientX < caixa.left || evento.clientX > caixa.right
+            || evento.clientY < caixa.top || evento.clientY > caixa.bottom;
+        if (fora) modal.close();
     });
 }
+
 // ROLAGEM AUTOMÁTICA E 6 BOLINHAS POR BLOCOS (ENTRE MUNDOS - TABLET)
 
 function ativarCarrosselEntreMundos() {
@@ -412,12 +441,39 @@ function ativarCarrosselEntreMundos() {
     }, 3000);
 }
 
+function ativarCarrosselDestaques() {
+    const trilho = document.getElementById("destaques-filmes");
+    if (!trilho) return;
+
+    const anterior = document.querySelector('.destaques-controles [data-direcao="-1"]');
+    const proximo = document.querySelector('.destaques-controles [data-direcao="1"]');
+    const [primeiro, segundo] = trilho.children;
+
+    function atualizarControles() {
+        anterior.disabled = trilho.scrollLeft <= 1;
+        proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 1;
+    }
+
+    function navegar(direcao) {
+        const passo = segundo.offsetLeft - primeiro.offsetLeft;
+        const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        trilho.scrollBy({ left: direcao * passo, behavior: movimentoReduzido ? "instant" : "smooth" });
+    }
+
+    anterior.addEventListener("click", () => navegar(-1));
+    proximo.addEventListener("click", () => navegar(1));
+    trilho.addEventListener("scroll", atualizarControles, { passive: true });
+    new ResizeObserver(atualizarControles).observe(trilho);
+    atualizarControles();
+}
+
 // INICIALIZAÇÃO
 
 document.addEventListener("DOMContentLoaded", () => {
     ativarPopUp();
     ativarRedirecionamentoFilmes();
     ativarModalFilmes();
+    ativarCarrosselDestaques();
     ativarCarrosselEntreMundos();
     renderizarFilmes().then(ativarFiltros);
 });
