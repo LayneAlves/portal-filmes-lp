@@ -547,83 +547,127 @@ img {
     border-radius: 44px;
 }
 
-/* Seção Spiderwick Hero */
-.spiderwick-hero video {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 24px !important;
-
-}
-
 .spiderwick-hero {
-    width: 100%;
-    height: 620px;
+    --spiderwick-dourado: #c4aa7a;
+    --spiderwick-marfim: #f0eae0;
+    --spiderwick-cinza: #9cafc1;
+    --spiderwick-recuo: clamp(24px, 6vw, 74px);
+    --spiderwick-degrade: linear-gradient(90deg, #000e, #0009 35%, transparent 62%, #000b);
     position: relative;
-
-    width: 100%;
-    max-width: 1800px;
-    height: 720px;
-    margin: 44px;
-    border-radius: 24px !important;
-    padding: 24px;
-
-    animation: spiderwickSurgindo;
-    animation-timeline: view();
-}
-
-@keyframes spiderwickSurgindo {
-    from {
-        opacity: 0;
-        scale: 0.8;
-    }
-}
-
-.spiderwick-btn {
-    position: absolute;
-    bottom: 23px;
-    left: 53%;
-    transform: translateX(-50%);
-    width: 430px;
-    height: 79px;
-    background-color: rgba(0, 0, 0, 0.45);
-    border: none;
-    border-radius: 30px;
-    box-shadow: 0px 0px 35px 0px rgba(255, 255, 255, 0.4), 0px 0px 54px 0px rgba(33, 70, 78, 1);
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-weight: 400;
-    font-size: 24px;
-    color: #FFFFFF;
-    text-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25), 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-    cursor: pointer;
-
+    display: flex;
     align-items: center;
-    text-align: center;
-    padding: 22px;
+    width: 100%;
+    min-height: 585px;
+    padding: 64px var(--spiderwick-recuo);
+    border-block: 1px solid #263238;
+    background:
+        linear-gradient(0deg, #05090c, transparent 38%),
+        var(--spiderwick-degrade),
+        #05090c url('../public/images/spiderwick.desktop.jpg') center / cover no-repeat;
+    color: var(--spiderwick-marfim);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.spiderwick-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 500px;
+    text-align: left;
+}
+
+.spiderwick-hero :is(.spiderwick-chamada, .spiderwick-descricao, .spiderwick-detalhe) {
+    display: block;
+    margin: 0;
+    color: var(--spiderwick-cinza);
+    font: 400 15px/28px 'DM Sans', sans-serif;
+    text-align: left;
+}
+
+.spiderwick-hero .spiderwick-chamada {
+    color: var(--spiderwick-dourado);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.spiderwick-hero #spiderwick-titulo {
+    margin: 0;
+    color: var(--spiderwick-marfim);
+    font: 400 clamp(40px, 7vw, 76px)/0.98 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.spiderwick-hero #spiderwick-titulo em {
+    color: var(--spiderwick-dourado);
+    font-weight: 500;
+}
+
+.spiderwick-hero .spiderwick-descricao {
+    max-width: 350px;
+}
+
+.spiderwick-hero .spiderwick-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(247px, 100%);
+    min-height: 60px;
+    padding: 12px 20px;
+    border: 1px solid #74818a;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
 }
 
-/* A CAMADA ESCURA ESCURA POR CIMA */
-.spiderwick-hero::before {
-    content: "";
-    position: absolute;
-    /* inset: 0; */
-    background: rgba(0, 0, 0, 0.57);
-    z-index: 1;
-
-    width: 100%;
-    max-width: 1800px;
-    height: 720px;
-    border-radius: 24px !important;
+.spiderwick-hero .spiderwick-btn:hover {
+    border-color: var(--spiderwick-dourado);
+    background: #0006;
 }
 
-/* PARA O BOTÃO APARECER POR CIMA DA CAMADA ESCURA */
-.spiderwick-btn {
-    position: absolute;
-    z-index: 2;
+.spiderwick-hero .spiderwick-btn:focus-visible {
+    outline: 2px solid var(--spiderwick-dourado);
+    outline-offset: 3px;
 }
 
+.spiderwick-hero .spiderwick-detalhe {
+    position: absolute;
+    right: var(--spiderwick-recuo);
+    bottom: 22px;
+    left: var(--spiderwick-recuo);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 9px;
+    line-height: 1.5;
+    letter-spacing: 3px;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.spiderwick-detalhe::before {
+    content: '';
+    flex: 0 0 14px;
+    height: 10px;
+    border: 1px solid var(--spiderwick-dourado);
+    border-inline-style: dotted;
+    border-inline-width: 3px;
+}
+
+@media (max-width: 767px) {
+    .spiderwick-hero {
+        --spiderwick-degrade: linear-gradient(90deg, #000e, #0007 68%, #0009);
+        min-height: 520px;
+    }
+}
 
 /* Seção Filmes Mais Assistidos */
 
@@ -1402,37 +1446,6 @@ img {
 @media (min-width: 768px) and (max-width: 1024px) {
 
     /*
-       5. Spiderwick
-       */
-    .spiderwick-hero {
-        width: calc(100% - 32px);
-        max-width: 100%;
-        height: clamp(400px, 50vw, 500px);
-        margin: 16px auto;
-        border-radius: 20px !important;
-        padding: clamp(16px, 3vw, 24px);
-    }
-
-    .spiderwick-hero::before {
-        width: 100%;
-        height: 100%;
-        border-radius: 20px !important;
-    }
-
-    .spiderwick-hero video {
-        border-radius: 20px !important;
-    }
-
-    .spiderwick-btn {
-        width: clamp(260px, 38vw, 340px);
-        height: clamp(56px, 8vw, 64px);
-        font-size: clamp(16px, 2.2vw, 19px);
-        left: 50%;
-        bottom: clamp(20px, 4vw, 28px);
-        padding: clamp(16px, 2vw, 22px);
-    }
-
-    /*
        6. Onde Encontrar — mantém centralizado vertical e horizontalmente
        */
     .onde-encontrar h1 {
@@ -1495,20 +1508,6 @@ img {
 
 /* PONTE DESKTOP MÉDIO (1025px – 1799px)*/
 @media (min-width: 1025px) and (max-width: 1799px) {
-
-    .spiderwick-hero {
-        width: calc(100% - 88px);
-        height: clamp(500px, 45vw, 720px);
-        border-radius: clamp(20px, 2vw, 24px) !important;
-    }
-
-    .spiderwick-btn {
-        left: 50%;
-        width: clamp(340px, 24vw, 430px);
-        height: clamp(64px, 5vw, 79px);
-        font-size: clamp(19px, 1.6vw, 24px);
-    }
-
 
     .coraline-footer {
         width: calc(100% - 88px);
@@ -1626,41 +1625,6 @@ img {
 
     .hero-descricao {
         font-size: 16px;
-    }
-
-    /*
-       6. Spiderwick Hero
-       */
-    .spiderwick-hero {
-        width: calc(100% - 20px) !important;
-        max-width: 100% !important;
-        height: 600px !important;
-        /* Nova altura */
-        margin: 40px 10px !important;
-        padding: 20px !important;
-        box-sizing: border-box;
-        border-radius: 16px !important;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-    }
-
-    .spiderwick-hero::before {
-        height: 100% !important;
-        border-radius: 16px !important;
-    }
-
-    .spiderwick-btn {
-        position: absolute !important;
-        bottom: 24px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: 85%;
-        max-width: 300px;
-        height: 55px;
-        font-size: 15px;
-        text-align: center;
     }
 
     /*
