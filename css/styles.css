@@ -334,89 +334,212 @@ nav {
 /* Seção Entre Mundos */
 
 .entre-mundos {
-    height: 737px;
-    padding: 83px 0;
+    --mundos-dourado: #c4aa7a;
+    --mundos-marfim: #f0eae0;
+    --mundos-cinza: #9cafc1;
+    --mundos-gap: 24px;
+    width: 100%;
+    padding: 50px clamp(20px, 3vw, 32px);
+    background: #05090c;
+    color: var(--mundos-marfim);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.mundos-cabecalho,
+.mundos-trilho {
+    max-width: 1660px;
+    margin-inline: auto;
+}
+
+.mundos-cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.entre-mundos :is(.mundos-chamada, .mundos-descricao, .mundos-dados) {
+    display: block;
+    margin: 0;
+    color: var(--mundos-cinza);
+    font: 400 11px/1.5 'DM Sans', sans-serif;
+    text-align: left;
+}
+
+.entre-mundos .mundos-chamada {
+    color: var(--mundos-dourado);
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.entre-mundos #mundos-titulo {
+    margin: 8px 0 0;
+    font: 600 clamp(42px, 5vw, 52px)/1 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.entre-mundos #mundos-titulo em {
+    color: var(--mundos-dourado);
+    font-weight: 500;
+}
+
+.entre-mundos .mundos-descricao {
+    font-size: 14px;
+}
+
+.mundos-controles {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    gap: 32px;
+    gap: 8px;
 }
 
-.cards-container {
-    /* Junta a entrada com a nova animação controlada por variáveis */
-    animation:
-        mundosSurgindo 1s ease-out forwards,
-        ingredientFloat 0.8s ease-in-out infinite;
-
-    /* Junta a entrada com a nova animação controlada por variáveis */
-    animation:
-        mundosSurgindo 1s ease-out forwards,
-        ingredientFloat 3s ease-in-out infinite;
-
-    /* Aplica o atraso baseado no índice de cada card */
-    animation-delay:
-        calc(0.1s * var(--stagger-index, 0)),
-        calc(0.1s * var(--stagger-index, 0) + 1s);
+.mundos-controles button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(196, 170, 122, 0.4);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mundos-dourado);
+    font-size: 20px;
+    cursor: pointer;
 }
 
-@keyframes mundosSurgindo {
-    from {
-        opacity: 0;
-        scale: 0.8;
-    }
-
-    to {
-        opacity: 1;
-        scale: 1;
-    }
+.mundos-controles button:disabled {
+    opacity: 0.45;
+    cursor: default;
 }
 
-@keyframes ingredientFloat {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-        /* Mantive a flutuação mais alta que pediu antes */
-    }
+.mundos-controles button:hover:not(:disabled) {
+    border-color: currentColor;
 }
 
-
-.titulo-galeria {
-    text-align: center;
-    padding: 0 96px;
-}
-
-.entre-mundos h1 {
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-weight: 400;
-    font-size: 60px;
-    color: #023859;
-    margin: 0;
-}
-
-.entre-mundos p {
-    font-family: Georgia, 'Times New Roman', Times, serif, 'Times New Roman', Times, Serif, serif;
-    font-weight: 400;
-    font-size: 24px;
-    color: #ffffff9e;
-    margin: 0;
-}
-
-.cards-container {
+.mundos-trilho {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(296px, calc((100% - 5 * var(--mundos-gap)) / 5.2));
+    gap: var(--mundos-gap);
     overflow-x: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 32px;
-    overflow: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 }
 
-.cards-svg,
+.mundos-trilho::-webkit-scrollbar {
+    display: none;
+}
+
+.mundos-card {
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.mundos-card:last-child {
+    scroll-snap-align: end;
+}
+
+.mundos-poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid #263238;
+    border-radius: 4px;
+    background: #0c171d;
+    color: var(--mundos-marfim);
+    text-align: left;
+    cursor: pointer;
+}
+
+.mundos-poster img,
+.mundos-poster::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mundos-poster img {
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.mundos-poster::after {
+    content: '';
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 42%);
+}
+
+.mundos-poster .mundos-acao {
+    position: absolute;
+    z-index: 1;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 400 12px/1.3 'DM Sans', sans-serif;
+}
+
+.mundos-acao > span {
+    color: var(--mundos-dourado);
+    font-size: 20px;
+}
+
+.mundos-card h3 {
+    margin: 16px 0 4px;
+    color: var(--mundos-marfim);
+    font: 600 14px/1.4 'DM Sans', sans-serif;
+}
+
+.mundos-trilho:focus-visible,
+.mundos-controles button:focus-visible {
+    outline: 2px solid var(--mundos-dourado);
+    outline-offset: 2px;
+}
+
+.mundos-poster:focus-visible {
+    outline: 2px solid var(--mundos-dourado);
+    outline-offset: -3px;
+    z-index: 1;
+}
+
+@media (max-width: 1100px) {
+    .mundos-trilho {
+        grid-auto-columns: min(296px, calc((100% - 3 * var(--mundos-gap)) / 3.25));
+    }
+}
+
+@media (max-width: 767px) {
+    .entre-mundos {
+        --mundos-gap: 16px;
+    }
+
+    .mundos-cabecalho {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+    }
+
+    .mundos-cabecalho > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .mundos-trilho {
+        grid-auto-columns: min(296px, calc((100% - 2 * var(--mundos-gap)) / 2.2));
+    }
+}
+
+@media (max-width: 520px) {
+    .mundos-trilho {
+        grid-auto-columns: calc((100% - var(--mundos-gap)) / 1.45);
+    }
+}
+
 img {
     width: auto;
     height: 440px;
@@ -1279,56 +1402,6 @@ img {
 @media (min-width: 768px) and (max-width: 1024px) {
 
     /*
-       4. Entre Mundos — Remove trilho de rolagem e adiciona indicadores
-       */
-    .entre-mundos {
-        padding: clamp(32px, 5vw, 48px) 0;
-        animation: none !important;
-        position: relative;
-    }
-
-    .cards-container {
-        gap: clamp(12px, 2vw, 20px);
-        overflow-x: hidden !important;
-        /* Remove o trilho/barra de rolagem */
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        padding: 0 16px;
-        scroll-behavior: smooth;
-        /* Deixa a transição suave */
-        animation: none;
-    }
-
-    .entre-mundos .cards-svg,
-    .cards-container img {
-        height: clamp(220px, 32vw, 320px);
-        width: auto;
-        flex: 0 0 auto;
-        border-radius: clamp(16px, 3vw, 28px);
-    }
-
-    /* Estilo para os indicadores em bolinhas (Dots) */
-    .entre-mundos-indicadores {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 16px;
-    }
-
-    .entre-mundos-indicadores span {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: rgba(255, 255, 255, 0.4);
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-    }
-
-    .entre-mundos-indicadores span.ativo {
-        background-color: #ffffff;
-    }
-
-    /*
        5. Spiderwick
        */
     .spiderwick-hero {
@@ -1436,10 +1509,6 @@ img {
         font-size: clamp(19px, 1.6vw, 24px);
     }
 
-    .cards-container {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-    }
 
     .coraline-footer {
         width: calc(100% - 88px);
@@ -1557,60 +1626,6 @@ img {
 
     .hero-descricao {
         font-size: 16px;
-    }
-
-    /* 5. Categorias Entre Mundos*/
-    .entre-mundos {
-        padding: 40px 10px;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        animation: none !important;
-    }
-
-    .titulo-galeria {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 0;
-        width: 100%;
-    }
-
-    .entre-mundos h1 {
-        font-size: 28px;
-        text-align: center;
-    }
-
-    .entre-mundos p {
-        font-size: 14px;
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    /* Modal de Preview do Filme */
-
-    .cards-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-        width: 100%;
-        padding: 0;
-        overflow: hidden;
-        justify-content: center;
-        align-items: center;
-        animation: none;
-    }
-
-    .cards-svg,
-    .cards-container img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 2 / 3;
-        object-fit: cover;
-        border-radius: 12px;
     }
 
     /*

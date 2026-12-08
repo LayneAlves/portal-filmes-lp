@@ -351,12 +351,12 @@ function ativarModalFilmes() {
     }
 
     async function abrirModalFilme(botao) {
-        const card = botao.closest(".filme");
+        const card = botao.closest(".filme, .mundos-card");
         const filme = { id: botao.dataset.modalId };
         filmeAtual = filme;
         capa.src = card.querySelector("img").src;
         titulo.textContent = card.querySelector("h3").textContent;
-        dados.textContent = card.querySelector(".filme-dados").textContent;
+        dados.textContent = card.querySelector(".filme-dados, .mundos-dados").textContent;
         sinopse.textContent = "Carregando sinopse…";
         linkTmdb.href = `https://www.themoviedb.org/movie/${filme.id}?language=pt-BR`;
 
@@ -373,7 +373,7 @@ function ativarModalFilmes() {
             : "Não foi possível carregar a sinopse agora.";
     }
 
-    document.querySelectorAll(".mais_assistidos .filme-seta").forEach(botao => {
+    document.querySelectorAll(".mais_assistidos .filme-seta, .entre-mundos .mundos-poster").forEach(botao => {
         botao.addEventListener("click", () => abrirModalFilme(botao));
     });
 
@@ -391,62 +391,12 @@ function ativarModalFilmes() {
     });
 }
 
-// ROLAGEM AUTOMÁTICA E 6 BOLINHAS POR BLOCOS (ENTRE MUNDOS - TABLET)
-
-function ativarCarrosselEntreMundos() {
-    const container = document.querySelector('.entre-mundos .cards-container');
-    if (!container) return;
-
-    // Cria ou reutiliza o container das bolinhas
-    let indicadores = container.parentNode.querySelector('.entre-mundos-indicadores');
-    if (!indicadores) {
-        indicadores = document.createElement('div');
-        indicadores.className = 'entre-mundos-indicadores';
-        container.parentNode.appendChild(indicadores);
-    }
-    indicadores.innerHTML = '';
-
-    const totalBolinhas = 6;
-    let currentIndex = 0;
-
-    // Cria as bolinhas e já adiciona o evento de clique
-    const dots = Array.from({ length: totalBolinhas }, (_, i) => {
-        const dot = document.createElement('span');
-        if (i === 0) dot.classList.add('ativo');
-        
-        dot.addEventListener('click', () => irParaBloco(i));
-        indicadores.appendChild(dot);
-        return dot;
-    });
-
-    function irParaBloco(index) {
-        currentIndex = index;
-        const maxScroll = container.scrollWidth - container.clientWidth;
-        
-        if (maxScroll > 0) {
-            container.scrollTo({
-                left: (maxScroll / (totalBolinhas - 1)) * currentIndex,
-                behavior: 'smooth'
-            });
-        }
-
-        dots.forEach((dot, i) => dot.classList.toggle('ativo', i === currentIndex));
-    }
-
-    // Rolagem automática a cada 3 segundos (apenas em tablets)
-    setInterval(() => {
-        if (window.innerWidth >= 768 && window.innerWidth <= 1024) {
-            irParaBloco((currentIndex + 1) % totalBolinhas);
-        }
-    }, 3000);
-}
-
-function ativarCarrosselDestaques() {
-    const trilho = document.getElementById("destaques-filmes");
+function ativarCarrossel(id) {
+    const trilho = document.getElementById(id);
     if (!trilho) return;
 
-    const anterior = document.querySelector('.destaques-controles [data-direcao="-1"]');
-    const proximo = document.querySelector('.destaques-controles [data-direcao="1"]');
+    const anterior = document.querySelector(`[aria-controls="${id}"][data-direcao="-1"]`);
+    const proximo = document.querySelector(`[aria-controls="${id}"][data-direcao="1"]`);
     const [primeiro, segundo] = trilho.children;
 
     function atualizarControles() {
@@ -473,7 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ativarPopUp();
     ativarRedirecionamentoFilmes();
     ativarModalFilmes();
-    ativarCarrosselDestaques();
-    ativarCarrosselEntreMundos();
+    ativarCarrossel("destaques-filmes");
+    ativarCarrossel("mundos-filmes");
     renderizarFilmes().then(ativarFiltros);
 });

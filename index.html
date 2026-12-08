@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Entre nesse mundo de magia — O extraordinário espera por você</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Montagu+Slab:wght@100;400&family=Raleway:wght@400;500&family=Cinzel:wght@400&display=swap"
         rel="stylesheet">
@@ -123,19 +123,71 @@
         <p class="narnia-detalhe">Um portal para o extraordinário</p>
     </section>
 
-    <!-- Categorias -->
-    <section class="entre-mundos">
-        <div class="titulo-galeria">
-            <h1>ENTRE MUNDOS</h1>
-            <p>Selecionamos universos extraordinários para ir além da sua imaginação</p>
+    <section class="entre-mundos" aria-labelledby="mundos-titulo">
+        <div class="mundos-cabecalho">
+            <div>
+                <p class="mundos-chamada">Deixe a realidade para trás</p>
+                <h2 id="mundos-titulo">Entre <em>Mundos</em></h2>
+            </div>
+            <p class="mundos-descricao">Cada história, uma porta para o desconhecido.</p>
+            <div class="mundos-controles" role="group" aria-label="Navegação de Entre Mundos">
+                <button type="button" data-direcao="-1" aria-label="Filme anterior" aria-controls="mundos-filmes" disabled>
+                    <span aria-hidden="true">&#8592;</span>
+                </button>
+                <button type="button" data-direcao="1" aria-label="Próximo filme" aria-controls="mundos-filmes" disabled>
+                    <span aria-hidden="true">&#8594;</span>
+                </button>
+            </div>
         </div>
-        <div class="cards-container">
-            <img id="capa-noiva" src="public/images/capa_noiva.jpg" alt="A Noiva Cadáver" class="cards-svg" data-tmdb-id="0">
-            <img src="public/images/capa_maos_tesoura.jpg" alt="Edward Mãos de Tesoura" class="cards-svg" data-tmdb-id="0">
-            <img src="public/images/capa_frank.jpg" alt="Frankenweenie" class="cards-svg" data-tmdb-id="0">
-            <img id="capa-fabrica" src="public/images/capa_fabrica.jpg" alt="A Fantástica Fábrica de Chocolate" class="cards-svg" data-tmdb-id="0">
-            <img src="public/images/capa_peter.jpg" alt="Peter Pan" class="cards-svg" data-tmdb-id="0">
-            <img src="public/images/aliceEspelho.jpg" alt="Alice Através do Espelho" class="cards-svg" data-tmdb-id="0">
+        <div class="mundos-trilho" id="mundos-filmes" tabindex="0" role="group" aria-label="Filmes de Entre Mundos">
+            <article class="mundos-card">
+                <button type="button" class="mundos-poster" data-modal-id="3933" aria-haspopup="dialog" aria-label="Conhecer o filme A Noiva Cadáver">
+                    <img id="capa-noiva" src="public/images/capa_noiva.jpg" alt="" loading="lazy">
+                    <span class="mundos-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+                </button>
+                <h3>A Noiva Cadáver</h3>
+                <p class="mundos-dados">2005 <span aria-hidden="true">&middot;</span> Animação</p>
+            </article>
+            <article class="mundos-card">
+                <button type="button" class="mundos-poster" data-modal-id="162" aria-haspopup="dialog" aria-label="Conhecer o filme Edward Mãos de Tesoura">
+                    <img src="public/images/capa_maos_tesoura.jpg" alt="" loading="lazy">
+                    <span class="mundos-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+                </button>
+                <h3>Edward Mãos de Tesoura</h3>
+                <p class="mundos-dados">1990 <span aria-hidden="true">&middot;</span> Fantasia</p>
+            </article>
+            <article class="mundos-card">
+                <button type="button" class="mundos-poster" data-modal-id="1062722" aria-haspopup="dialog" aria-label="Conhecer o filme Frankenstein">
+                    <img src="public/images/capa_frank.jpg" alt="" loading="lazy">
+                    <span class="mundos-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+                </button>
+                <h3>Frankenstein</h3>
+                <p class="mundos-dados">2025 <span aria-hidden="true">&middot;</span> Terror</p>
+            </article>
+            <article class="mundos-card">
+                <button type="button" class="mundos-poster" data-modal-id="118" aria-haspopup="dialog" aria-label="Conhecer o filme A Fantástica Fábrica de Chocolate">
+                    <img id="capa-fabrica" src="public/images/capa_fabrica.jpg" alt="" loading="lazy">
+                    <span class="mundos-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+                </button>
+                <h3>A Fantástica Fábrica de Chocolate</h3>
+                <p class="mundos-dados">2005 <span aria-hidden="true">&middot;</span> Fantasia</p>
+            </article>
+            <article class="mundos-card">
+                <button type="button" class="mundos-poster" data-modal-id="10693" aria-haspopup="dialog" aria-label="Conhecer o filme Peter Pan">
+                    <img src="public/images/capa_peter.jpg" alt="" loading="lazy">
+                    <span class="mundos-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+                </button>
+                <h3>Peter Pan</h3>
+                <p class="mundos-dados">2003 <span aria-hidden="true">&middot;</span> Aventura</p>
+            </article>
+            <article class="mundos-card">
+                <button type="button" class="mundos-poster" data-modal-id="241259" aria-haspopup="dialog" aria-label="Conhecer o filme Alice Através do Espelho">
+                    <img src="public/images/aliceEspelho.jpg" alt="" loading="lazy">
+                    <span class="mundos-acao">Conhecer o filme <span aria-hidden="true">&#8594;</span></span>
+                </button>
+                <h3>Alice Através do Espelho</h3>
+                <p class="mundos-dados">2016 <span aria-hidden="true">&middot;</span> Fantasia</p>
+            </article>
         </div>
     </section>
     <section class="spiderwick-hero">
